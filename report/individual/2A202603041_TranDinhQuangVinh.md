@@ -1,4 +1,4 @@
-# Báo cáo Day 14 — <Họ và tên> — <MSSV>
+# Báo cáo Day 14 — Trần Đình Quang Vinh — 2A202603041
 
 > Sao chép file này thành `report/individual/<MSSV>_<HoTen>.md` (không dấu), ví dụ `2A20260000_NguyenVanAn.md`.
 
@@ -9,14 +9,14 @@
 
 Ghi **trước** khi chạy `scripts/pp_sweep.py`, rồi commit và push ngay (lịch sử commit là bằng chứng thời điểm viết). Không sửa phần này sau khi có kết quả.
 
-- Tham số tôi nghĩ giảm công sửa nhiều nhất: ...
-- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): ...
+- Tham số tôi dự đoán sẽ giảm công sửa nhiều nhất: tăng `score_thr` từ `0.1` lên `0.3`, giữ `min_points=0`.
+- Vì sao (nhìn ảnh BEV tập A: box thừa nhiều hay box sót nhiều?): Trên tập A, cấu hình gốc có 57 hộp cần xóa và 1 hộp cần thêm. Riêng frame `s01f18` có 23 hộp cần xóa và 1 hộp cần thêm. Tôi dự đoán tăng ngưỡng tin cậy sẽ loại được một phần hộp thừa. Khi chạy sweep, tôi sẽ kiểm tra xem số hộp cần thêm có tăng đủ để làm mất lợi ích này hay không.
 
 ## 2. Tập A: sửa tay và tune
 
 | Cấu hình | Xóa | Thêm | Sửa | Chi phí |
 |---|---:|---:|---:|---:|
-| Gốc | | | | |
+| Gốc | 57| 1| 2| 19.1|
 | `best_config.json` | | | | |
 
 - Tham số đã đổi trong `best_config.json`: ...
